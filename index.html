@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Chúc Mừng 8/3 Mẹ</title>
+
+<style>
+body{
+margin:0;
+overflow:hidden;
+font-family:Arial;
+background:#ffb6c1;
+text-align:center;
+color:white;
+}
+
+h1{
+margin-top:120px;
+font-size:28px;
+text-shadow:2px 2px 5px #000;
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:10px;
+margin:10px;
+cursor:pointer;
+}
+
+#yes{
+background:#ff4d6d;
+color:white;
+position:absolute;
+}
+
+#no{
+background:#4CAF50;
+color:white;
+}
+
+.flower{
+position:absolute;
+font-size:30px;
+animation:sway 3s infinite ease-in-out;
+}
+
+@keyframes sway{
+0%{transform:rotate(-10deg);}
+50%{transform:rotate(10deg);}
+100%{transform:rotate(-10deg);}
+}
+
+#card{
+display:none;
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:white;
+}
+
+#card img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>
+Chúc mẹ mùng 8/3 mãi xinh đẹp nhé 💐<br>
+Con gửi mẹ 500k tiêu vặt nhé 😼
+</h1>
+
+<div id="buttons">
+<button id="yes">A. Mẹ xin 😄</button>
+<button id="no">B. Thôi, con giữ đi 🫶</button>
+</div>
+
+<div id="card">
+<img src="https://img.freepik.com/free-vector/happy-womens-day-card-with-flowers_23-2148433930.jpg">
+</div>
+
+<script>
+
+const yes = document.getElementById("yes")
+const no = document.getElementById("no")
+
+// nút chạy loạn
+yes.addEventListener("mouseover",()=>{
+let x = Math.random()*(window.innerWidth-100)
+let y = Math.random()*(window.innerHeight-50)
+yes.style.left=x+"px"
+yes.style.top=y+"px"
+})
+
+// tạo hoa nền
+for(let i=0;i<25;i++){
+let flower=document.createElement("div")
+flower.className="flower"
+flower.innerHTML="🌸"
+
+flower.style.left=Math.random()*100+"%"
+flower.style.top=Math.random()*100+"%"
+
+document.body.appendChild(flower)
+}
+
+// bấm B -> hoa bắn tung
+no.onclick=()=>{
+for(let i=0;i<60;i++){
+let f=document.createElement("div")
+f.innerHTML="🌸"
+f.style.position="absolute"
+f.style.left=window.innerWidth/2+"px"
+f.style.top=window.innerHeight/2+"px"
+f.style.fontSize="30px"
+
+document.body.appendChild(f)
+
+let x=(Math.random()-0.5)*800
+let y=(Math.random()-0.5)*800
+
+f.animate([
+{transform:"translate(0,0)",opacity:1},
+{transform:`translate(${x}px,${y}px)`,opacity:0}
+],{
+duration:2000
+})
+}
+
+setTimeout(()=>{
+document.getElementById("card").style.display="block"
+},1200)
+}
+
+</script>
+
+</body>
+</html>
